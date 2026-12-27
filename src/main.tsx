@@ -213,7 +213,7 @@ function Section({
 }
 type Pick = { choose: (p: Product) => void };
 function Home({ choose, recent }: Pick & { recent: number[] }) {
-  const example = [products[0], products[1], products[2], products[3]];
+  const example = [products[0], products[1], products[3], products[2]];
   return (
     <div className="landing">
       <section className="hero">
