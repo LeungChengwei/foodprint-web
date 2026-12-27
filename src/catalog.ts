@@ -120,9 +120,15 @@ function near(a: string, b: string) {
       ? a.slice(i + 1) === b.slice(i)
       : a.slice(i) === b.slice(i + 1);
 }
+// Keep the ID-indexed product list intact for links, images and scan matches.
+function gradeRank(p: Product) {
+  return p.grade === null ? letters.length : letters.indexOf(p.grade);
+}
+const catalogue = [...products].sort((a, b) => gradeRank(a) - gradeRank(b));
+
 export function search(s: string) {
   const tokens = normal(s).split(" ");
-  return products.filter((p) => {
+  return catalogue.filter((p) => {
     const target = normal([p.name, p.brand, p.category, p.barcode].join(" "));
     return tokens.every(
       (t) =>
