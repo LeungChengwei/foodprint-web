@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+coverage/
+dist/
+playwright-report/
+test-results/
+.DS_Store
+.env*
+*.pem
+*.key
+*.log
+public/reader/
+public/licenses.txt
