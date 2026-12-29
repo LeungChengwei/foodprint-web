@@ -792,92 +792,8 @@ details[open] summary svg {
 .mini .badge {
   margin-left: auto;
 }
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-.pair article {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  text-align: center;
-  padding: 17px 17px 23px;
-  gap: 9px;
-}
-.pair .art > .pack {
-  width: 52%;
-}
-.pair h3 {
-  margin-top: 6px;
-}
-.pair .badge {
-  margin-top: 6px;
-  width: 49px;
-  height: 49px;
-  font-size: 25px;
-}
-.pair small {
-  margin: 0 0 5px;
-}
-.pair .button.outline {
-  margin-top: auto;
-}
-.add {
-  margin: auto;
-  min-height: 305px;
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-.add > svg {
-  background: #e5f6e9;
-  color: var(--green);
-  border-radius: 50%;
-  padding: 14px;
-  height: 55px;
-  width: 55px;
-}
-.verdict {
-  margin-top: 20px;
-}
-.verdict h3 {
-  margin: 0;
-}
-.compare > .link {
-  margin: 16px auto;
-}
 .scanpane {
   grid-template-columns: minmax(0, 1fr);
-}
-.tabs {
-  padding: 5px;
-  background: #eff4ef;
-  border-radius: 15px;
-}
-.tabs button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  border-radius: 12px;
-  min-height: 44px;
-  flex: 1;
-  font-weight: 650;
-}
-.tabs svg {
-  width: 19px;
-}
-.tabs button[aria-pressed="true"] {
-  background: white;
-  box-shadow: 0 1px 6px #143e2320;
-  color: var(--green);
-}
-.instructions {
-  margin: 5px 0;
 }
 .camera {
   background: #153d30;
@@ -913,31 +829,6 @@ details[open] summary svg {
 .scanpane > .line {
   margin: 4px 0;
   justify-content: center;
-}
-.previews {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-}
-.previews > div {
-  position: relative;
-  min-width: 0;
-}
-.previews img {
-  width: 100%;
-  max-height: 230px;
-  object-fit: contain;
-  background: #f3f7f2;
-  border-radius: 14px;
-}
-.previews button {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  border-radius: 50%;
-  padding: 10px;
-  background: white;
-  box-shadow: 0 3px 7px #0001;
 }
 .error {
   padding: 16px;
@@ -1441,55 +1332,6 @@ details[open] summary svg {
   .reading h3 {
     font-size: 19px;
   }
-  .pair {
-    gap: 10px;
-  }
-  .pair article {
-    padding: 8px 8px 15px;
-    border-radius: 16px;
-  }
-  .pair .art {
-    aspect-ratio: 1;
-  }
-  .pair .art > .pack {
-    width: 78%;
-  }
-  .pair h3 {
-    font-size: 16px;
-    min-height: 2.35em;
-    display: grid;
-    place-items: center;
-  }
-  .pair p,
-  .pair small {
-    font-size: 13px;
-    line-height: 1.35;
-    min-height: 2.7em;
-  }
-  .pair b,
-  .add .button {
-    font-size: 14px;
-  }
-  .pair .button {
-    font-size: 13px;
-    gap: 4px;
-    padding: 0 9px;
-  }
-  .pair .link {
-    font-size: 14px;
-  }
-  .verdict .range {
-    flex-wrap: wrap;
-    gap: 2px;
-    display: grid;
-  }
-  .range .measure {
-    margin: 0;
-    font-size: 14px;
-  }
-  .range .measure b {
-    font-size: 18px;
-  }
   .compare h1 {
     font-size: clamp(22px, 5.9vw, 28px);
   }
@@ -1499,10 +1341,6 @@ details[open] summary svg {
   }
   .scanpane {
     gap: 10px;
-  }
-  .tabs button {
-    font-size: 14px;
-    gap: 5px;
   }
   .privacy {
     font-size: 13px;
@@ -1534,12 +1372,6 @@ details[open] summary svg {
 }
 .samples .grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 258px), 1fr));
-}
-.samples article svg {
-  width: 238px;
-  max-width: 100%;
-  display: block;
-  margin: 5px auto 0;
 }
 @media print {
   .samples .grid {

@@ -1,0 +1,869 @@
+/* Product cards and scan controls */
+.hero .look {
+  display: inline-flex;
+  margin-right: 22px;
+}
+.hero .look:last-child {
+  margin-right: 0;
+}
+.hero .visual {
+  pointer-events: none;
+}
+.ingredientInfo {
+  margin-top: 12px;
+}
+.ingredients {
+  margin-top: 16px;
+  font-size: 15px;
+}
+.ingredients p {
+  margin: 12px 0 20px;
+}
+.ingredients .row {
+  font-size: 14px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.ingredients .row b {
+  text-align: right;
+}
+.narrow {
+  max-width: 760px;
+}
+.scanpane .step,
+.step {
+  margin-bottom: 10px;
+}
+.photoStack {
+  display: grid;
+  gap: 15px;
+}
+.photo {
+  background: #f3f6f2;
+  padding: 10px;
+  border-radius: 14px;
+}
+.photoBox {
+  position: relative;
+  margin: auto;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+.photoBox img {
+  display: block;
+  max-height: 48vh;
+  max-width: 100%;
+  height: auto;
+}
+.cropRect {
+  position: absolute;
+  outline: 2px solid #0b7851;
+  box-shadow: 0 0 0 2000px #0e2529a8;
+  pointer-events: none;
+}
+.cropControls,
+.nutriFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cropControls {
+  margin: 15px;
+}
+.cropControls input {
+  display: block;
+  width: 100%;
+  accent-color: var(--green);
+}
+.photoBtns {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.photoBtns button,
+.controls a,
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 0 6px;
+  border-radius: 10px;
+}
+.photoBtns button:hover,
+.controls a:hover,
+.controls button:hover {
+  background: #e1f0e9;
+}
+.photoBtns svg,
+.controls svg {
+  width: 17px;
+  height: 17px;
+}
+.field,
+.switches label,
+.cropControls label {
+  font-weight: 700;
+  color: #355449;
+  font-size: 14px;
+}
+.field input,
+.field textarea,
+select {
+  display: block;
+  background: #fff;
+  border: 1px solid #c9d8d1;
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--ink);
+  font:
+    400 16px/1.4 DM,
+    Arial,
+    sans-serif;
+  width: 100%;
+  margin-top: 5px;
+}
+.field textarea {
+  resize: vertical;
+}
+.field :placeholder-shown {
+  background: #fff9e9;
+  border-color: #c9a866;
+}
+.field :placeholder-shown::placeholder {
+  color: #785520;
+}
+.scanpane .row {
+  margin: 14px 0 0;
+}
+.nutriFields {
+  margin-bottom: 12px;
+}
+.nutriFields label:first-child {
+  grid-column: 1/-1;
+}
+.scanpane pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.match {
+  padding: 20px;
+  background: #e9f5ea;
+  border-radius: 16px;
+}
+.match p {
+  margin: 9px 0 0;
+  color: #355449;
+}
+.match .button {
+  width: 100%;
+  margin-top: 15px;
+}
+.labelGrid,
+.metrics,
+.gradeHero,
+.nextStep,
+.qty,
+.switches,
+.slots,
+.metricTitle,
+.equivalent,
+.metricCompare,
+.controls,
+.bars > div:first-child,
+.completed,
+.warning,
+.recentHeading,
+.qty div[role="group"] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.labelGrid,
+.metrics,
+.slots {
+  display: grid;
+  align-items: stretch;
+  gap: 20px;
+}
+.labelGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
+  margin-top: 22px;
+}
+.labelGrid article.panel {
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+.labelGrid img {
+  width: 100%;
+  display: block;
+  margin: auto;
+}
+.labelGrid .row {
+  margin: 0;
+}
+.labelGrid .mini .pack {
+  width: 54px;
+}
+.labelGrid a {
+  justify-content: center;
+}
+.scanner .drop {
+  padding: 40px 10px;
+  text-align: center;
+}
+.scanner .drop:hover {
+  background: #ebf5eb;
+}
+.scanner .button,
+.scanner .link {
+  flex-wrap: wrap;
+}
+.scanner details {
+  overflow-wrap: anywhere;
+}
+.error {
+  overflow-wrap: anywhere;
+}
+button:disabled {
+  cursor: default;
+}
+/* Category grade and four indicator charts */
+.aboutPage,
+.compare {
+  max-width: 1040px;
+  margin: auto;
+}
+.gradeHero {
+  background: linear-gradient(105deg, #edf6e9, #f4faf5);
+  border-color: #deebdf;
+  padding: 26px 4%;
+  margin: 24px 0 40px;
+  gap: 6%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+.gradeHero .mini {
+  border: 0;
+  padding: 0;
+  gap: 18px;
+}
+.gradeHero .pack {
+  width: 32%;
+}
+.gradeHero .meter {
+  margin: 0 0 14px;
+}
+.gradeHero h2 {
+  margin-top: 8px;
+}
+.gradeHero p,
+.metric p,
+.swap p,
+.method p {
+  font-size: 15px;
+}
+.metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metric {
+  padding: clamp(18px, 2.35vw, 30px);
+}
+.metric h3 {
+  font-size: clamp(18px, 2vw, 21px);
+}
+.tone0 {
+  --mark: #137455;
+  --wash: #e1f3e8;
+}
+.tone1 {
+  --mark: #93611b;
+  --wash: #fff1d8;
+}
+.tone2 {
+  --mark: #1c669d;
+  --wash: #e4f1ff;
+}
+.tone3 {
+  --mark: #7353a2;
+  --wash: #f1ebfa;
+}
+.metricTitle > span,
+.carIcon,
+.slotNumber {
+  background: var(--wash);
+  color: var(--mark);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.metricNumber {
+  margin: 19px 0 12px;
+  font-size: 17px;
+}
+.metricNumber b {
+  font:
+    800 31px Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -1px;
+}
+.metricNumber span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.gauge {
+  height: 10px;
+  border-radius: 12px;
+  background: var(--wash);
+  position: relative;
+}
+.gauge span {
+  height: 100%;
+  background: var(--mark);
+  border-radius: inherit;
+  display: block;
+}
+.gauge i {
+  width: 3px;
+  background: var(--ink);
+  position: absolute;
+  top: -4px;
+  height: 18px;
+  box-shadow: 0 0 0 1px white;
+  border-radius: 3px;
+}
+.metricCompare,
+.bars > div:first-child {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.metricCompare {
+  font-size: 13px;
+  margin: 11px 0 16px;
+  color: var(--muted);
+}
+.metricCompare b {
+  color: var(--mark);
+}
+.equivalent {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #d6e5da;
+  align-items: flex-start;
+}
+.carIcon {
+  color: #126549;
+  background: #e1f3e8;
+}
+.equivalent a,
+.reading p a,
+.method a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--green);
+}
+.equivalent small {
+  line-height: 1.5;
+}
+.method {
+  margin: 22px 0;
+  background: #edf4ed;
+  padding: 20px;
+}
+.method .range {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.method .range span:not(.badge) {
+  margin-right: auto;
+}
+.method p,
+.method h3 {
+  margin-top: 16px;
+}
+.method .range b {
+  font-size: 15px;
+}
+/* Comparison builder */
+.qty,
+.nextStep {
+  justify-content: space-between;
+  margin: 25px 0;
+}
+.qty div[role="group"] {
+  gap: 5px;
+  border-radius: 16px;
+  background: #eaf1ed;
+  padding: 5px;
+}
+.qty button {
+  min-width: 56px;
+  min-height: 44px;
+  text-align: center;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+.qty button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.slots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.slots.size3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.slots.size4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.slot {
+  padding: 12px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.slot .art {
+  height: 155px;
+  aspect-ratio: auto;
+  border-radius: 15px;
+}
+.slot .pack {
+  width: 132px;
+  max-width: 85%;
+}
+.slot .badge {
+  right: 9px;
+  top: 9px;
+}
+.slotBody {
+  padding: 16px 6px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.slot h3 {
+  font-size: 20px;
+}
+.controls {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding-top: 6px;
+  gap: 2px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.controls .link {
+  margin-right: auto;
+}
+.controls button,
+.controls a {
+  min-width: 35px;
+}
+.slotBody > small:last-of-type {
+  margin-bottom: 5px;
+}
+.vacant {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px dashed #99b5a7;
+  background: #f6faf6;
+  padding-block: 27px;
+  min-height: 246px;
+}
+.slotNumber {
+  width: 50px;
+  height: 50px;
+  background: var(--hi);
+  border-radius: 50%;
+  color: var(--green);
+  margin-bottom: 13px;
+}
+.vacant .button {
+  margin: 19px 0 6px;
+}
+.completed {
+  margin: 25px 0 0;
+  font-weight: 650;
+  color: var(--green);
+  font-size: 15px;
+  gap: 7px;
+}
+.nextStep,
+.swap {
+  background: #eaf4e9;
+  border: 1px solid #d5e6d6;
+  border-radius: 22px;
+  padding: 22px 28px;
+}
+.nextStep {
+  margin-bottom: 32px;
+}
+.progress {
+  display: flex;
+  gap: 5px;
+  margin-top: 9px;
+}
+.progress i {
+  background: #c6d7cb;
+  width: 38px;
+  height: 6px;
+  border-radius: 6px;
+}
+.progress .filled {
+  background: #137652;
+}
+.compare .recentHeading {
+  margin-top: 34px;
+}
+.breakdown > section,
+.swap {
+  margin-top: 25px;
+}
+.swap {
+  background: linear-gradient(120deg, #edf7ec, #f2f7ef);
+  padding: clamp(20px, 3vw, 34px);
+}
+.swap h2 {
+  margin: 8px 0 20px;
+}
+.swap h3 {
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.switches {
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.switches label {
+  flex: 1;
+  min-width: 0;
+}
+.switches > svg {
+  margin-bottom: 12px;
+}
+.bars {
+  margin-top: 20px;
+}
+.bars > div:first-child {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.bars b {
+  font-variant-numeric: tabular-nums;
+}
+.warning,
+.notice {
+  padding: 18px 20px;
+  margin: 20px 0;
+  border-radius: 16px;
+}
+.warning {
+  background: #fff0ee;
+  color: #922317;
+  border: 1px solid #efaca6;
+  border-left: 5px solid #bd3128;
+  align-items: flex-start;
+}
+.warning p {
+  color: #842016;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.warning strong {
+  display: block;
+  margin-top: 8px;
+}
+.notice {
+  background: #fff4de;
+  color: #704500;
+}
+@media (max-width: 950px) {
+  .slots.size4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gradeHero {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 20px;
+  }
+  .hero .look {
+    font-size: 14px;
+    margin-right: 12px;
+  }
+  .hero .look:last-child {
+    margin-right: 0;
+  }
+}
+@media (max-width: 720px) {
+  .gradeHero,
+  .metrics,
+  .slots.size3 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .gradeHero {
+    padding: 20px;
+    margin: 18px 0 27px;
+  }
+  .gradeHero .pack {
+    width: 76px;
+  }
+  .gradeHero .meter {
+    margin-top: 10px;
+  }
+  .gradeHero p,
+  .metric p,
+  .method p {
+    font-size: 14px;
+  }
+  .method {
+    padding: 16px;
+  }
+  .hero .look {
+    font-size: 13px;
+    gap: 5px;
+    margin-right: 12px;
+  }
+  .hero .look:last-child {
+    margin-right: 0;
+  }
+  .qty {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .qty div[role="group"] {
+    width: 100%;
+  }
+  .qty button {
+    flex: 1;
+  }
+  .slot {
+    border-radius: 16px;
+    padding: 8px;
+  }
+  .slots {
+    gap: 10px;
+  }
+  .slot .art {
+    height: 124px;
+    border-radius: 12px;
+  }
+  .slot .pack {
+    width: 90px;
+  }
+  .slot .badge {
+    right: 5px;
+    top: 5px;
+  }
+  .slot h3 {
+    font-size: 17px;
+  }
+  .slotBody {
+    padding: 12px 3px 0;
+  }
+  .slotBody small {
+    font-size: 13px;
+  }
+  .controls {
+    justify-content: space-around;
+  }
+  .controls .link {
+    font-size: 13px;
+    width: 100%;
+    margin: 0;
+  }
+  .controls a,
+  .controls button {
+    flex-grow: 1;
+  }
+  .size3 .slot {
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .size3 .slotBody {
+    padding: 6px 3px 0;
+  }
+  .size3 .slotNumber {
+    display: none;
+  }
+  .size3 .vacant {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 95px;
+  }
+  .size3 .vacant .button {
+    margin: 0 3px;
+  }
+  .size3 .controls .link {
+    width: auto;
+  }
+  .vacant {
+    min-height: 225px;
+  }
+  .nextStep {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 16px;
+    padding: 17px;
+    gap: 12px;
+  }
+  .progress i {
+    flex: 1;
+  }
+  .switches {
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .switches > svg {
+    display: none;
+  }
+  .warning {
+    padding: 14px;
+    gap: 9px;
+  }
+  .warning p,
+  .warning strong,
+  .notice {
+    font-size: 14px;
+  }
+  .completed {
+    font-size: 13px;
+  }
+  .equivalent small {
+    font-size: 13px;
+  }
+  .metricTitle {
+    gap: 10px;
+  }
+  .metricNumber {
+    margin-top: 12px;
+  }
+  .nutriFields {
+    gap: 10px;
+  }
+  .field input {
+    padding: 11px 8px;
+  }
+  .scanner .row small {
+    margin: 0;
+    font-size: 13px;
+  }
+  .sampleGrid .button {
+    gap: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .hero .look {
+    font-size: 12px;
+    gap: 4px;
+    margin-right: 7px;
+  }
+  .hero .look svg {
+    width: 14px;
+  }
+  .hero .button {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  .hero .button svg {
+    width: 16px;
+  }
+  .badge {
+    width: 27px;
+    height: 27px;
+  }
+  .slots .button {
+    padding-inline: 9px;
+  }
+  .warning svg {
+    display: none;
+  }
+  .field input::placeholder {
+    font-size: 13px;
+  }
+  .match {
+    padding: 13px;
+  }
+  .compare h1 {
+    font-size: 21px;
+  }
+  .compare .row {
+    gap: 4px;
+  }
+  .samples .row {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  .samples > a,
+  .labelGrid .row,
+  .samples > p {
+    display: none;
+  }
+  .labelGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .labelGrid article {
+    break-inside: avoid;
+    padding: 8px;
+  }
+  .labelGrid img {
+    max-height: 33vh;
+    object-fit: contain;
+  }
+}
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.heroLinks .look {
+  margin-left: 0;
+}
+.info h2 + p {
+  margin: 10px 0 18px;
+}
+@media (max-width: 720px) {
+  .heroLinks {
+    justify-content: center;
+  }
+}
+@media (max-width: 365px) {
+  .heroLinks {
+    gap: 0;
+  }
+  .heroLinks .look {
+    font-size: 11.5px;
+  }
+}

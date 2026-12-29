@@ -1,3 +1,4 @@
+import { classification, limits, otherImpacts } from "./data";
 // Fictional study scenarios. The prototype never assigns a grade to an unknown pack.
 export const categories = [
   "Milk & alternatives",
@@ -9,16 +10,6 @@ export const categories = [
   "Pasta",
   "Snacks",
 ] as const;
-const bands = [
-  [0.045, 0.08, 0.115, 0.15],
-  [0.1, 0.16, 0.21, 0.26],
-  [0.09, 0.13, 0.17, 0.21],
-  [0.1, 0.16, 0.22, 0.28],
-  [0.4, 0.6, 0.8, 1.0],
-  [0.04, 0.07, 0.1, 0.13],
-  [0.08, 0.12, 0.16, 0.2],
-  [0.11, 0.16, 0.21, 0.26],
-];
 export const letters = ["A", "B", "C", "D", "E"];
 const entries: [string, string, number, string, number | null, string][] = [
   ["Oat Milk", "Riverbend", 0, "1 L", 0.04, "e6f1df"],
@@ -64,25 +55,39 @@ function code(id: number) {
       10)
   );
 }
-export function grade(value: number | null, group: number) {
-  if (value === null) return null;
-  return letters[bands[group].filter((b) => value >= b).length];
+export function evaluate(group: number, values: number[] | null) {
+  if (
+    !values ||
+    values.length !== 4 ||
+    values.some((n) => !Number.isFinite(n) || n < 0)
+  )
+    return { impact: null, grade: null };
+  const normalised = values.map((n, i) =>
+    Math.min(100, (n * 100) / limits[group][i]),
+  );
+  const score = Math.round((normalised.reduce((a, b) => a + b) / 4) * 10) / 10;
+  return {
+    impact: { values, normalised, score },
+    grade: letters[Math.min(4, Math.floor(score / 20))],
+  };
 }
 export const products = entries.map(
-  ([name, brand, group, size, value, tint], id) => ({
-    id,
-    name,
-    brand,
-    group,
-    size,
-    category: categories[group],
-    value,
-    tint: "#" + tint,
-    unit: group === 0 ? "100 ml" : "100 g",
-    grade: grade(value, group),
-    barcode: code(id),
-    bounds: bands[group],
-  }),
+  ([name, brand, group, size, value, tint], id) => {
+    const others = otherImpacts[id];
+    return {
+      id,
+      name,
+      brand,
+      group,
+      size,
+      category: categories[group],
+      tint: "#" + tint,
+      unit: group === 0 ? "100 ml" : "100 g",
+      barcode: code(id),
+      ...classification(id, group),
+      ...evaluate(group, others && value !== null ? [value, ...others] : null),
+    };
+  },
 );
 export type Product = (typeof products)[number];
 export function find(id?: string) {
@@ -92,8 +97,8 @@ export function comparable(a: Product, b: Product) {
   return (
     a.group === b.group &&
     a.unit === b.unit &&
-    a.value !== null &&
-    b.value !== null
+    a.impact !== null &&
+    b.impact !== null
   );
 }
 export function normal(s: string) {
@@ -137,14 +142,23 @@ export function search(s: string) {
     );
   });
 }
-export function fromLabel(text: string) {
-  const label = " " + normal(text) + " ";
-  const matches = products.filter(
-    (p) =>
-      label.includes(" " + normal(p.name) + " ") ||
-      label.includes(" " + p.barcode + " "),
-  );
-  return matches.length === 1 ? matches[0] : undefined;
+export function alternatives(p: Product, recent: number[] = []) {
+  return search("")
+    .filter(
+      (q) =>
+        q.id !== p.id &&
+        q.substitute === p.substitute &&
+        q.group === p.group &&
+        q.unit === p.unit &&
+        q.grade,
+    )
+    .sort(
+      (a, b) =>
+        (a.foodType === p.foodType ? 0 : 1) -
+          (b.foodType === p.foodType ? 0 : 1) ||
+        (recent.includes(a.id) ? recent.indexOf(a.id) : 100) -
+          (recent.includes(b.id) ? recent.indexOf(b.id) : 100),
+    );
 }
 export function remember(ids: number[], id: number) {
   return [id, ...ids.filter((x) => x !== id)].slice(0, 8);

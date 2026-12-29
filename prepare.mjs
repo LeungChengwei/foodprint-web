@@ -23,7 +23,6 @@ for (const name of [
   "lucide-react",
   "@fontsource-variable/manrope",
   "@fontsource-variable/dm-sans",
-  "@zxing/library",
   "tesseract.js",
   "tesseract.js-core",
   "@tesseract.js-data/eng",
@@ -56,3 +55,13 @@ for (const name of [
     "\n";
 }
 writeFileSync("public/licenses.txt", licenses);
+
+// Build local copies of the printable images, without generating canvases on visitors' phones.
+import { execFileSync } from "node:child_process";
+const kit = "public/FoodPrint-labels.zip";
+mkdirSync("public/reader/labels", { recursive: true });
+for (let id = 0; id < 32; id++) {
+  const pattern = String(id + 1).padStart(2, "0") + "-*.png";
+  const data = execFileSync("unzip", ["-p", kit, pattern]);
+  writeFileSync("public/reader/labels/" + id + ".png", data);
+}

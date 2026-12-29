@@ -8,20 +8,15 @@ import {
   Upload,
   Search,
   ChevronRight,
-  ChevronDown,
   Scale,
   History,
   CircleHelp,
   House,
   Grid2X2,
   Leaf,
-  RefreshCw,
-  Plus,
   Info,
-  Check,
   Camera,
   Trash2,
-  RotateCcw,
   Printer,
 } from "lucide-react";
 import {
@@ -32,12 +27,15 @@ import {
   restore,
   remember,
   letters,
-  comparable,
+  alternatives,
   type Product,
 } from "./catalog";
 import { Scanner } from "./scanner";
 import { SampleSheet } from "./samples";
+import { About, LabelPanel } from "./impact";
+import { Compare } from "./compare";
 import "./style.css";
+import "./v2.css";
 
 const routes = [
   "home",
@@ -133,21 +131,21 @@ export function Pack({ p }: { p: Product }) {
     />
   );
 }
-function Badge({ p }: { p: Product }) {
+export function Badge({ p }: { p: Product }) {
   return (
     <span
-      aria-label={p.grade ? "Climate grade " + p.grade : "Not graded"}
+      aria-label={p.grade ? "Environmental grade " + p.grade : "Not graded"}
       className={"badge " + p.grade}
     >
       {p.grade || "–"}
     </span>
   );
 }
-function ScaleBar({ p }: { p: Product }) {
+export function ScaleBar({ p }: { p: Product }) {
   return (
     <div
       className="meter"
-      aria-label={"Climate grade " + p.grade + " on a scale from A to E"}
+      aria-label={"Environmental grade " + p.grade + " on a scale from A to E"}
     >
       <div className="bands">
         {letters.map((g) => (
@@ -163,7 +161,7 @@ function ScaleBar({ p }: { p: Product }) {
     </div>
   );
 }
-function Grid({
+export function Grid({
   items,
   choose,
 }: {
@@ -222,13 +220,13 @@ function Home({ choose, recent }: Pick & { recent: number[] }) {
             <Leaf size={16} /> Food impact scanner · Demo
           </span>
           <h1>
-            Know your food’s
+            Explore your
             <br />
-            <em>climate impact.</em>
+            <em>food’s footprint.</em>
           </h1>
           <p>
-            Scan a food label or explore sample products to see how their
-            climate grades compare.
+            Scan ingredients and nutrition facts. Compare the environmental
+            impact of 32 sample foods.
           </p>
           <div className="actions">
             <a className="button" href="#scan">
@@ -240,9 +238,14 @@ function Home({ choose, recent }: Pick & { recent: number[] }) {
               Upload a photo
             </a>
           </div>
-          <a className="look" href="#products">
-            <Search size={17} /> Search by name
-          </a>
+          <div className="heroLinks">
+            <a className="look" href="#products">
+              <Search size={17} /> Search by name
+            </a>
+            <a href="#samples" className="look">
+              <Printer size={17} /> Try sample labels
+            </a>
+          </div>
         </div>
         <div className="visual">
           <div className="aura" />
@@ -292,16 +295,16 @@ function Home({ choose, recent }: Pick & { recent: number[] }) {
         <div>
           <ScanLine />
           <b>Find a food</b>
-          <p>Scan a sample label or search the catalogue.</p>
+          <p>Read a label or search the catalogue.</p>
         </div>
         <div>
           <Leaf />
           <b>Check the grade</b>
-          <p>A means lower climate impact and E means higher.</p>
+          <p>A means lower impact and E means higher within a category.</p>
         </div>
         <div>
           <Scale />
-          <b>Compare two</b>
+          <b>Compare up to four</b>
           <p>See how similar foods compare on the same scale.</p>
         </div>
       </aside>
@@ -312,11 +315,12 @@ function Browse({
   choose,
   suffix,
   held,
-}: { suffix: string; held?: Product } & Pick) {
+  excluded,
+}: { suffix: string; held?: Product; excluded: number[] } & Pick) {
   const [term, set] = useState(""),
-    [group, filter] = useState("");
+    [group, filter] = useState<string>(held?.category || "");
   const list = search(term).filter(
-    (p) => (!group || group === p.category) && held !== p,
+    (p) => (!group || group === p.category) && !excluded.includes(p.id),
   );
   return (
     <section>
@@ -336,15 +340,16 @@ function Browse({
         </p>
       ) : (
         <p>
-          Explore the sample catalogue. All climate values are illustrative.
+          Demo grades run from A to E within each category. Only compare grades
+          for similar foods.
         </p>
       )}
       <div className="searchbar">
         <Search />
         <input
           type="search"
-          placeholder="Product, brand or barcode"
-          aria-label="Search by product, brand or barcode"
+          placeholder="Product or brand"
+          aria-label="Search by product or brand"
           value={term}
           onChange={(e) => set(e.target.value)}
         />
@@ -433,15 +438,6 @@ function Recent({
     </section>
   );
 }
-function Measure({ p }: { p: Product }) {
-  return p.value !== null ? (
-    <span className="measure">
-      <b>{p.value.toFixed(2)}</b> kg CO₂e per {p.unit}
-    </span>
-  ) : (
-    <span>No estimate available</span>
-  );
-}
 function Result({
   p,
   source,
@@ -473,10 +469,8 @@ function Result({
           <h1>{p.name}</h1>
           {p.grade ? (
             <>
-              <h3>Climate impact</h3>
-              <p className="sub">
-                Estimated greenhouse gas emissions · Demo data
-              </p>
+              <h3>Environmental impact</h3>
+              <p className="sub">Four environmental indicators · Demo data</p>
               <ScaleBar p={p} />
               <p className="caption">
                 Grade <b>{p.grade}</b> within <b>{p.category.toLowerCase()}</b>,
@@ -490,8 +484,8 @@ function Result({
             <>
               <h2>Grade unavailable</h2>
               <p>
-                This pack is in our catalogue, but it has no climate estimate
-                yet. Try another product.
+                This sample has no environmental estimate yet. Try another
+                product.
               </p>
             </>
           )}
@@ -499,7 +493,7 @@ function Result({
             {p.grade && (
               <button className="button" onClick={() => pair([p.id])}>
                 <Scale />
-                Compare with another
+                Compare products
               </button>
             )}
             {p.grade && previous?.grade && previous !== p && (
@@ -515,207 +509,23 @@ function Result({
               Scan another product
             </a>
           </div>
+          <LabelPanel p={p} />
         </div>
       </div>
-      <section>
-        <Section
-          title="In the same category"
-          label="All products"
-          to="products"
-        />
-        <Grid
-          items={products
-            .filter((x) => x.group === p.group && x !== p)
-            .slice(0, 4)}
-          choose={(x) => {
-            location.hash = "item/" + x.id;
-          }}
-        />
-      </section>
-    </section>
-  );
-}
-function About({ p, source }: { p: Product; source: string }) {
-  return (
-    <section className="narrow">
-      <Back to={"item/" + p.id + "/" + source}>{p.name}</Back>
-      <h1>About this grade</h1>
-      <article className="panel reading">
-        <div className="mini">
-          <Pack p={p} />
-          <div>
-            <h2>{p.name}</h2>
-            <p>
-              {p.brand} · {p.size}
-            </p>
-          </div>
-          <Badge p={p} />
-        </div>
-        <h3>Illustrative footprint</h3>
-        <Measure p={p} />
-        <p>
-          CO₂e means carbon dioxide equivalent. It expresses the warming effect
-          of different greenhouse gases in a common unit. The value covers{" "}
-          {p.unit} of food, not the whole pack.
-        </p>
-        <h3>How to read the scale</h3>
-        <ScaleBar p={p} />
-        <p>
-          Only compare grades within {p.category.toLowerCase()}. A indicates
-          lower climate impact and E indicates higher impact. The grade says
-          nothing about nutrition or health.
-        </p>
-        <details>
-          <summary>
-            Example grade ranges <ChevronDown />
-          </summary>
-          <p>
-            Each lower bound is included. Values are in kg CO₂e per {p.unit}.
-          </p>
-          {letters.map((g, i) => (
-            <div key={g} className="range">
-              <b>{g}</b>
-              {i === 0
-                ? "Below " + p.bounds[0].toFixed(3)
-                : i === 4
-                  ? p.bounds[3].toFixed(3) + " or more"
-                  : p.bounds[i - 1].toFixed(3) +
-                    " to below " +
-                    p.bounds[i].toFixed(3)}
-              {g === p.grade && <Check size={16} />}
-            </div>
-          ))}
-        </details>
-        <h3>What does the estimate cover?</h3>
-        <p>
-          This prototype uses fictional values and example thresholds. The label
-          reader helps identify a sample product. It does not calculate
-          emissions from your photo.
-        </p>
-        <p>
-          A full life cycle assessment can account for ingredients, production,
-          transport and packaging. No verified life cycle data, water use or
-          land use figures are included in this demo.
-        </p>
-        <a className="button" href={"#item/" + p.id + "/" + source}>
-          Back to product
-        </a>
-      </article>
-    </section>
-  );
-}
-function Compare({ ids, reset }: { ids: number[]; reset: () => void }) {
-  const [a, b] = ids.map((i) => products[i]);
-  const same = a && b && comparable(a, b);
-  return (
-    <section className="compare narrow">
-      <Back />
-      <div className="row">
-        <h1>Compare products</h1>
-        {a && (
-          <button className="link" onClick={reset}>
-            <RotateCcw size={16} />
-            Start over
-          </button>
-        )}
-      </div>
-      <p>
-        Choose two products in the same category to compare their climate
-        impact.
-      </p>
-      <div className="pair">
-        {[a, b].map((p, i) => (
-          <article className="panel" key={i}>
-            {p ? (
-              <>
-                <div className="art" style={{ backgroundColor: p.tint }}>
-                  <Pack p={p} />
-                </div>
-                <h3>{p.name}</h3>
-                <p>
-                  {p.brand} · {p.size}
-                </p>
-                <Badge p={p} />
-                <b>{p.grade ? "Climate impact" : "No grade"}</b>
-                <small>Within {p.category.toLowerCase()}</small>
-                {p.grade && (
-                  <a className="link" href={"#about/" + p.id + "/compare"}>
-                    Details <ChevronRight size={15} />
-                  </a>
-                )}
-                <a className="button outline small" href={"#products/" + i}>
-                  <RefreshCw size={16} />
-                  Replace
-                </a>
-              </>
-            ) : (
-              <div className="add">
-                <Plus />
-                <h3>{i ? "Second product" : "First product"}</h3>
-                <a className="button small" href={"#products/" + i}>
-                  <Search />
-                  Browse
-                </a>
-                <a className="link" href={"#scan/" + i}>
-                  <ScanLine size={18} /> Scan
-                </a>
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
-      {a && b && (
-        <div className="panel reading verdict" aria-live="polite">
-          {!same ? (
-            <>
-              <h3>These grades can’t be compared</h3>
-              <p>
-                {!a.grade || !b.grade
-                  ? "One product is missing a climate grade."
-                  : "These products use different category scales. Choose two from the same category."}
-              </p>
-            </>
-          ) : (
-            <>
-              <h3>
-                {a.grade === b.grade
-                  ? "Same grade, different estimates"
-                  : (a.value! < b.value! ? a : b).name +
-                    " has the lower estimate"}
-              </h3>
-              <p>
-                Both grades use the {a.category.toLowerCase()} scale. Compare
-                equal quantities, regardless of pack size. Values are
-                illustrative.
-              </p>
-              <details>
-                <summary>
-                  See the estimates <ChevronDown />
-                </summary>
-                {[a, b].map((p) => (
-                  <div className="range" key={p.id}>
-                    {p.name}
-                    <Measure p={p} />
-                  </div>
-                ))}
-                <p>
-                  Estimated difference per {a.unit}{" "}
-                  <b>{Math.abs(a.value! - b.value!).toFixed(2)} kg CO₂e</b>.
-                </p>
-              </details>
-            </>
-          )}
-        </div>
-      )}
-      {!a && (
-        <button
-          className="link"
-          onClick={() => {
-            location.hash = "products/0";
-          }}
-        >
-          Choose a sample product <ArrowRight size={17} />
-        </button>
+      {alternatives(p).length > 0 && (
+        <section>
+          <Section
+            title="In the same category"
+            label="All products"
+            to="products"
+          />
+          <Grid
+            items={alternatives(p).slice(0, 4)}
+            choose={(x) => {
+              location.hash = "item/" + x.id;
+            }}
+          />
+        </section>
       )}
     </section>
   );
@@ -729,36 +539,80 @@ function Help() {
         <h2>Compare food at the shelf</h2>
         <p>
           FoodPrint is a research prototype with 32 example products. All
-          package designs, climate values and grade ranges are illustrative.
+          package designs, environmental values and grade ranges are
+          illustrative.
         </p>
-        <h3>1. Find a product</h3>
+        <h3>1. Read a food label</h3>
         <p>
-          Take a clear photo of a sample label, upload a picture or search by
-          name. Include the product name or sample barcode. Ingredients and
-          nutrition alone may not uniquely identify a product.
+          Photograph the English ingredients and nutrition panels together or
+          separately. Crop and rotate if needed. Check the text, decimal points
+          and units. You can correct a reading before confirming a sample.
         </p>
         <a className="line" href="#samples">
-          <Printer size={18} />
-          Printable sample labels
+          <Printer size={18} /> Printable sample labels{" "}
           <ChevronRight size={18} />
         </a>
-        <h3>2. Read the grade</h3>
+        <h3>2. Check the grade</h3>
         <p>
-          Look for the highlighted letter. A means lower climate impact and E
-          means higher within that category. Open “About this grade” for the
-          estimate and its limits.
+          A shows lower environmental impact and E shows higher impact within
+          one category. Each example grade combines emissions, land use, water
+          stress and eutrophication potential. It does not measure nutrition.
+          Unknown foods stay ungraded.
         </p>
-        <h3>3. Compare two items</h3>
+        <h3>3. Compare up to four foods</h3>
         <p>
-          Choose a second food from the same group. Both estimates use the same
-          quantity, even when the packs differ in size. A lower climate grade
-          does not indicate better nutrition.
+          Choose a number, then scan or browse for each food. Only compare
+          grades within one group. Compare absolute emissions on the same basis.
+          We use 100 ml for milk drinks and 100 g for other foods.
         </p>
+        <h3>Where do the numbers come from?</h3>
+        <p>
+          In this demo, the reader extracts text from your photos. A confirmed
+          match opens a fictional example. No live environmental calculation
+          takes place.
+        </p>
+        <p>
+          The planned FoodPrint workflow will use product information and
+          AI-assisted modelling to identify ingredients and estimate their
+          proportions. It will link them to published life cycle inventory data
+          and calculate environmental impacts through life cycle assessment
+          (LCA). These estimates are not independently certified environmental
+          ratings.
+        </p>
+        <details>
+          <summary>Methods and references</summary>
+          <p>
+            We adapted food types from{" "}
+            <a
+              href="https://fdc.nal.usda.gov/food-search/?type=Branded"
+              target="_blank"
+              rel="noreferrer"
+            >
+              USDA FoodData Central
+            </a>
+            . A shopping group can include several food types, such as dairy
+            milk and plant-based milk. FoodPrint defines its own example grade
+            groups.
+          </p>
+          <p>
+            The four measures are inspired by{" "}
+            <a
+              href="https://doi.org/10.1073/pnas.2120584119"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Clark et al. (2022)
+            </a>
+            . We set illustrative limits for each category, scale the four
+            measures and give each a 25% weight. See About this grade for the
+            calculation. All limits and grades are provisional.
+          </p>
+        </details>
         <h3>Where do my photos go?</h3>
         <p>
           Images are processed in this browser and are discarded when you leave
-          the scanner. Only product selections stay in this tab. No account is
-          needed.
+          the scanner. Only recent and selected sample IDs are kept in this tab.
+          No account is needed.
         </p>
         <div className="actions">
           <a className="button" href="#scan">
@@ -775,8 +629,29 @@ function Help() {
 }
 function App() {
   const [path, setPath] = useState(readRoute);
-  const [recent, rec] = useList("fp-recent"),
-    [pair, setPair] = useList("fp-pair");
+  const [recent, rec] = useList("fp-recent");
+  const [pair, setPair] = useState<number[]>(() => {
+    try {
+      const ids = JSON.parse(sessionStorage.getItem("fp-comparison") || "null");
+      if (
+        Array.isArray(ids) &&
+        ids.length >= 2 &&
+        ids.length <= 4 &&
+        ids.every(
+          (n, i) =>
+            n === -1 ||
+            (Number.isInteger(n) && products[n] && ids.indexOf(n) === i),
+        )
+      )
+        return ids;
+    } catch {}
+    return [-1, -1];
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("fp-comparison", JSON.stringify(pair));
+    } catch {}
+  }, [pair]);
   const main = useRef<HTMLElement>(null);
   const [page = "home", arg, from] = path;
   const route = routes.includes(page) ? page : "home";
@@ -784,9 +659,12 @@ function App() {
     ? from
     : "products";
   const item = find(arg);
-  const slot = arg === "0" || arg === "1" ? Number(arg) : null;
+  const slot =
+    /^[0-3]$/.test(arg) && Number(arg) < pair.length ? Number(arg) : null;
   const suffix = slot === null ? "" : "/" + slot;
-  const held = slot === null ? undefined : products[pair[1 - slot]];
+  const excluded =
+    slot === null ? [] : pair.filter((id, i) => i !== slot && id >= 0);
+  const held = products[excluded[0]];
   useEffect(() => {
     const go = () => {
       setPath(readRoute());
@@ -807,19 +685,28 @@ function App() {
         : route[0].toUpperCase() + route.slice(1)) + " · FoodPrint";
   }, [route, item, rec]);
   function pairUp(ids: number[]) {
-    setPair(ids);
+    setPair(ids.length < 2 ? [ids[0], -1] : ids);
+    if (route === "compare") window.scrollTo(0, 0);
     location.hash = "compare";
   }
-  function choose(p: Product) {
-    if (slot !== null) {
-      if (held === p) return;
+  function choose(p: Product, at = slot) {
+    if (at !== null) {
+      if (pair.some((id, i) => i !== at && id === p.id)) return;
       rec((prev) => remember(prev, p.id));
-      pairUp(held ? (slot === 0 ? [p.id, held.id] : [held.id, p.id]) : [p.id]);
+      pairUp(pair.map((id, i) => (i === at ? p.id : id)));
     } else
       location.hash = "item/" + p.id + (route === "recent" ? "/recent" : "");
   }
+  const nextSlot = pair.findIndex((id, i) => i !== slot && id < 0);
+  function continueScan(p: Product) {
+    if (slot === null || nextSlot === -1 || excluded.includes(p.id)) return;
+    setPair(pair.map((id, i) => (i === slot ? p.id : id)));
+    rec((prev) => remember(prev, p.id));
+    location.hash = "scan/" + nextSlot;
+  }
   let screen;
-  if (route === "products") screen = <Browse {...{ choose, suffix, held }} />;
+  if (route === "products")
+    screen = <Browse {...{ choose, suffix, held, excluded }} />;
   else if (route === "recent")
     screen = <Recent {...{ recent, choose }} clear={() => rec([])} />;
   else if (route === "item" && item)
@@ -827,18 +714,29 @@ function App() {
       <Result
         {...{ p: item, source }}
         pair={pairUp}
-        previous={products[recent.find((i) => i !== item.id) ?? -1]}
+        previous={alternatives(item, recent)[0]}
       />
     );
   else if (route === "about" && item?.grade)
     screen = <About p={item} source={source} />;
   else if (route === "compare")
-    screen = <Compare ids={pair} reset={() => setPair([])} />;
+    screen = (
+      <Compare ids={pair} update={setPair} choose={choose} recent={recent} />
+    );
   else if (route === "help") screen = <Help />;
-  else if (route === "samples") screen = <SampleSheet />;
+  else if (route === "samples") screen = <SampleSheet suffix={suffix} />;
   else if (route === "scan" || route === "upload")
     screen = (
-      <Scanner {...{ choose, suffix, held }} upload={route === "upload"} />
+      <Scanner
+        {...{ choose, suffix }}
+        total={pair.length}
+        selected={excluded}
+        next={slot !== null && nextSlot !== -1 ? continueScan : undefined}
+        example={
+          arg === "demo" ? find(from) : slot !== null ? find(from) : undefined
+        }
+        upload={route === "upload"}
+      />
     );
   else screen = <Home {...{ choose, recent }} />;
   return (

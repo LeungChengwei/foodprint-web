@@ -1,32 +1,46 @@
 # FoodPrint
 
-[Open the demo](https://leungchengwei.github.io/foodprint-web/) · [Print sample labels](https://leungchengwei.github.io/foodprint-web/#samples)
+[Open FoodPrint](https://leungchengwei.github.io/foodprint-web/) · [Sample labels](https://leungchengwei.github.io/foodprint-web/#samples) · [Test kit](https://leungchengwei.github.io/foodprint-web/FoodPrint-labels.zip)
 
-FoodPrint is a mobile-first, English-language prototype for exploring how people interpret climate grades when shopping. It has 32 sample packs across eight categories. All product values and category bands are illustrative. The demo does not measure the real footprint, nutritional quality or safety of a product.
+FoodPrint is an English-language prototype for comparing the environmental impact of packaged foods. It runs in the browser without an account. All products, label data, indicator values and rating bands are fictional. The tool does not certify foods, assess nutrition or run a life cycle assessment.
 
-## Using the prototype
+## Try it
 
-* Open Products to browse or search. Try Oat Crackers with Rye Crackers for the same grade with different values, or Oat Milk with Whole Milk for two grades on the same scale.
-* Try Corn Chips for a product with no grade. Compare a drink to crackers to see the cross-category warning.
-* For camera tests, print the sample labels or show them on another screen. Allow camera access on HTTPS or localhost. Photograph one label at a time. Upload accepts JPEG, PNG or WebP up to 15 MB per file. A second photo is optional.
-* Food label mode first checks for a barcode, then uses English OCR to suggest catalogue entries for confirmation. A product name or sample code is necessary. Ingredient or nutrition text alone may be insufficient. Barcode mode skips OCR. The demo codes have no retail use.
-* The browser handles photographs locally. No analytics, remote OCR, accounts or secret keys are required. The app stores only recent product IDs and the active comparison in session storage. Reloading keeps these selections, but not camera photos. The static host receives normal web requests for pages and files.
+1. Open **Upload a photo** and choose one English label, or separate photos of the ingredients and nutrition panel. You can also use the camera over HTTPS. Use **Try a sample label** to get started without a camera.
+2. Crop or rotate the photo if needed. Select **Read label**. Review the ingredients, units, measurement basis and seven nutrient fields against the image. The original recognised text is available below.
+3. Confirm a matching sample to view its grade. A single match requires compatible ingredients, a matching basis and at least six matching nutrition rows with no conflicting values. The reader does not identify products by barcode or name. A match is a suggestion, not proof of product identity. Unmatched labels receive no grade.
+4. Choose two, three or four products in **Compare**. Scan one after the other, browse or reuse a recent sample. Select a grade for more detail. Use **From** and **To** to reverse a switch and examine trade-offs.
 
-## Development and verification
+The downloadable kit contains 32 full labels, five special cases, expected results and instructions. Corn Chips intentionally has no grade. Reading clean test images does not establish accuracy on real packages. Small print, curves, reflections, dense columns and unusual layouts can shift or omit values. Verify the raw text and panel before confirming.
 
-Use Node.js 24 and npm. Run `npm ci` followed by `npm run dev`. Vite prepares a local copy of the OCR assets when it starts. Run `npm run lint`, `npm test` and `npm run build` before publishing. Run `npm run preview` to serve the production build on 127.0.0.1:4173. In a second terminal run `npx playwright install chromium firefox webkit` then `npm run e2e`. Set SITE to an HTTPS deployment with a trailing slash to test that copy instead.
+## How the demonstration works
 
-The Pages workflow validates changes to main and publishes only dist. Hash routes allow deep links on static hosting. To roll back, revert the unwanted commit and deploy again. Never place credentials, real participant records or unpublished datasets in this repository.
+- Product IDs preserve the original artwork and links. We adapted branded categories from [USDA FoodData Central](https://fdc.nal.usda.gov/faq/) into food types. Separate fields define the comparison group and likely substitutes. For example, plant-based and dairy milk have distinct food types and share a drinks comparison group.
+- The four indicators draw on [Clark et al. (2022)](https://doi.org/10.1073/pnas.2120584119). Units follow the conventions for [food impacts](https://ourworldindata.org/grapher/land-use-per-kg-poore). Quantities are per 100 ml for milk drinks and per 100 g otherwise. All sample values, limits and cut-offs were selected for interface testing. They are not published ratings.
+- For each indicator, divide the value by its group limit in src/data.ts, multiply by 100 and cap at 100. Average the four scaled scores with equal weights. Round to one decimal place before assigning grades. A starts at 0, B at 20, C at 40, D at 60 and E at 80. An incomplete indicator set has no grade. Category averages include all graded examples in the group.
+- Comparisons across grade groups show a warning. Emissions differences and percentage changes use the starting product as the denominator. The distance analogy uses the [US EPA average tailpipe rate](https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle) of around 400 g CO₂ per mile and 1,609.344 metres per mile. It is a scale illustration only.
+- English OCR uses Tesseract.js, with the worker, language data and engine served from the same site. Photos and edits stay in memory. Recent and selected demo IDs use session storage. The site has no model credentials or paid inference calls.
+- src/label.ts defines an interface for future ingredient decomposition, proportion estimation, inventory mapping, assessment and grading. The live scientific pipeline is outside this release.
 
-## Architecture
+## Run and check locally
 
-The catalogue in src/catalog.ts owns product identity, reference groups, fixed units, comparison constraints and example thresholds. src/reader.ts runs local recognition. A future service can replace sample lookups with verified product records containing a reference group, unit, footprint, grade, method and uncertainty. Ingredient decomposition, proportion estimation, inventory mapping and life cycle assessment belong on a server with separate access controls. This prototype has no live calculation endpoint.
+Use Node.js 24, npm and the unzip command on macOS or Linux.
 
-## Assets and credits
+```sh
+npm ci
+npm run lint
+npm test
+npm run build
+npm run preview -- --host 127.0.0.1
+```
 
-Custom packaging illustrations and the FoodPrint leaf mark are provided for this demonstration. The displayed example product names and designs do not imply endorsement. No research product photos are included.
+In another terminal, install the test browsers once and run the browser suite.
 
-* [Lucide](https://github.com/lucide-icons/lucide) provides interface icons under ISC and MIT terms.
-* [Fontsource](https://github.com/fontsource/fontsource) distributes DM Sans and Manrope under the SIL Open Font License.
-* [ZXing JS](https://github.com/zxing-js/library) decodes barcodes. [Tesseract.js](https://github.com/naptha/tesseract.js), its core, and [English language data](https://github.com/naptha/tessdata) support local reading.
-* The build collects dependency notices in licenses.txt next to the deployed site.
+```sh
+npx playwright install chromium firefox webkit
+npm run e2e
+```
+
+Set SITE to the deployment URL, including the trailing slash, to test the published site. The camera simulation uses Chromium. Camera denial and image upload are covered in all three browser engines. A real phone check is still recommended before fieldwork.
+
+Vite runs prepare.mjs to copy OCR assets and licences and unpack the 32 sample images from the test kit. The Pages workflow checks and builds the app when main changes. Relative asset paths and hash navigation support the project URL and direct page refreshes.
